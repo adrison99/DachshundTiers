@@ -2980,5 +2980,26 @@
         }
       ]
     }
+  },
+  {
+    "username": "CrimsonWolf33",
+    "modes": {
+      "IronAxe": "LT5",
+      "UHCMace": "HT5"
+    },
+    "history": {
+      "IronAxe": [
+        {
+          "date": "11.12.2026",
+          "tier": "LT5"
+        }
+      ],
+      "UHCMace": [
+        {
+          "date": "11.12.2026",
+          "tier": "HT5"
+        }
+      ]
+    }
   }
 ]
