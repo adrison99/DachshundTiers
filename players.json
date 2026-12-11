@@ -39,7 +39,7 @@
     "username": "Adrison99",
     "modes": {
       "GoldSMP": "LT3",
-      "NetheriteSword": "HT3",
+      "NetheriteSword": "LT2",
       "UHCMace": "HT3",
       "IronAxe": "HT3",
       "AnchorPvP": "LT3",
@@ -66,6 +66,10 @@
         {
           "date": "09.07.2026",
           "tier": "HT3"
+        },
+        {
+          "date": "11.12.2026",
+          "tier": "LT2"
         }
       ],
       "UHCMace": [
