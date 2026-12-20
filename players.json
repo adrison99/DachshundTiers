@@ -1,39 +1,11 @@
 [
   {
-    "username": "Adrison",
-    "modes": {
-      "NetheriteSword": "LT3"
-    },
-    "history": {
-      "NetheriteSword": [
-        {
-          "date": "20.12.2026",
-          "tier": "LT3"
-        }
-      ]
-    }
-  },
-  {
     "username": "Adrison99",
     "modes": {
       "NetheriteSword": "LT3"
     },
     "history": {
       "NetheriteSword": [
-        {
-          "date": "20.12.2026",
-          "tier": "LT3"
-        }
-      ]
-    }
-  },
-  {
-    "username": "DarkZík",
-    "modes": {
-      "D-Tap PvP": "LT3"
-    },
-    "history": {
-      "D-Tap PvP": [
         {
           "date": "20.12.2026",
           "tier": "LT3"
