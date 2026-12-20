@@ -302,21 +302,36 @@
             const tabs = document.getElementById('tabs');
             if (!tabs) return;
             const modes = ['Overall', ...GAMEMODES];
-            tabs.innerHTML = modes.map(mode => mode === 'Overall'
-                ? '<button onclick="switchTab(\'Overall\')" id="tab-Overall" class="px-5 py-2.5 rounded-lg font-bold transition bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.4)]">Overall 🏆</button>'
-                : '<button onclick="switchTab(' + JSON.stringify(mode) + ')" id="tab-' + mode.replace(/[^a-zA-Z0-9]/g, '-') + '" class="px-4 py-2 rounded-lg font-bold text-gray-400 hover:text-amber-300 hover:bg-amber-500/10 transition">' + mode + '</button>'
-            ).join('');
+            tabs.innerHTML = '';
+            modes.forEach(mode => {
+                const btn = document.createElement('button');
+                btn.id = 'tab-' + mode.replace(/[^a-zA-Z0-9]/g, '-');
+                btn.addEventListener('click', () => switchTab(mode));
+                if (mode === 'Overall') {
+                    btn.className = 'px-5 py-2.5 rounded-lg font-bold transition bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.4)] flex items-center gap-2';
+                    btn.textContent = 'Overall 🏆';
+                } else {
+                    btn.className = 'px-4 py-2 rounded-lg font-bold text-gray-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-2';
+                    const img = document.createElement('img');
+                    img.src = getKitImg(mode);
+                    img.alt = mode;
+                    img.className = 'w-6 h-6 object-contain';
+                    btn.appendChild(img);
+                    btn.appendChild(document.createTextNode(mode));
+                }
+                tabs.appendChild(btn);
+            });
         }
 
         async function loadSelectedDataset(value) {
             currentDataset = value;
             const status = document.getElementById('dataset-status');
             try {
-                const url = value === 'current' ? 'https://dachshund-tiers-bot.onrender.com/api/tiers' : value;
+                const url = value === 'current' ? 'players.json' : value;
                 const response = await fetch(url + '?v=' + Date.now(), { cache: 'no-store' });
                 if (!response.ok) throw new Error('HTTP ' + response.status);
                 const data = await response.json();
-                playersData = Array.isArray(data) ? data : (Array.isArray(data.players) ? data.players : (data.players && typeof data.players === 'object' ? Object.values(data.players).map(p => ({ ...p, username: p.username || p.name, modes: p.modes || p.tiers || {} })) : []));
+                playersData = Array.isArray(data) ? data : (Array.isArray(data.players) ? data.players : []);
                 sourcePlayersData = playersData.map(p => JSON.parse(JSON.stringify(p)));
                 if (status) status.textContent = value === 'current' ? 'Aktuální data z bota' : 'Archivní data – pouze pro prohlížení';
                 const countElem = document.getElementById('player-count');
@@ -354,6 +369,17 @@
 
         function getImgPath(filename) {
             return filename; 
+        }
+
+        const KIT_ICONS = {
+            'NetheriteSword': 'NetheriteSword.png',
+            'Poor SpearMace': 'kit-poorspearmace.png',
+            'D-Tap PvP': 'kit-dtappvp.png',
+            'CrossBow': 'kit-crossbow.png',
+            'IronUHC': 'kit-ironuhc.png'
+        };
+        function getKitImg(mode) {
+            return KIT_ICONS[mode] || (mode + '.png');
         }
 
         // Hlavička hráče (Crafatar / NameMC styl)
@@ -512,7 +538,7 @@
                         <span class="font-extrabold text-xs text-white leading-tight">${item.username}</span>
                         <span class="text-[10px] text-amber-500/60 font-medium">${item.dateStr}</span>
                     </div>
-                    <img src="${getImgPath(item.mode + '.png')}" alt="${item.mode}" class="w-12 h-12 object-contain ml-1">
+                    <img src="${getKitImg(item.mode)}" alt="${item.mode}" class="w-12 h-12 object-contain ml-1">
                     <span class="px-2 py-0.5 rounded border font-black text-xs ${badgeStyle}">${item.tier}</span>
                     <span class="${arrowColor} text-xs font-black">${arrowIcon}</span>
                 `;
@@ -668,7 +694,7 @@
                             const badgeStyle = getTierBadgeStyle(t);
                             return `
                                 <div class="flex flex-col items-center justify-center p-3 rounded-2xl border ${badgeStyle} bg-[#08080c] min-w-[85px] shadow-sm">
-                                    <img src="${getImgPath(mode + '.png')}" alt="${mode}" class="w-16 h-16 object-contain mb-1.5">
+                                    <img src="${getKitImg(mode)}" alt="${mode}" class="w-16 h-16 object-contain mb-1.5">
                                     <span class="text-xs font-black tracking-wide">${t}</span>
                                 </div>
                             `;
@@ -713,7 +739,7 @@
                                 const badgeStyle = getTierBadgeStyle(t);
                                 return `
                                     <div class="flex flex-col items-center justify-center p-3 rounded-2xl border ${badgeStyle} bg-[#08080c] min-w-[80px] shadow-sm">
-                                        <img src="${getImgPath(mode + '.png')}" alt="${mode}" class="w-16 h-16 object-contain mb-1.5">
+                                        <img src="${getKitImg(mode)}" alt="${mode}" class="w-16 h-16 object-contain mb-1.5">
                                         <span class="text-xs font-black tracking-wide">${t}</span>
                                     </div>
                                 `;
@@ -883,7 +909,7 @@
                     
                     badgeDiv.innerHTML = `
                         <div class="flex flex-col items-center justify-center p-3.5 rounded-2xl border ${badgeStyle} bg-[#08080c] min-w-[90px] transition group-hover:scale-110 shadow-md">
-                            <img src="${getImgPath(mode + '.png')}" alt="${mode}" class="w-16 h-16 object-contain mb-1.5">
+                            <img src="${getKitImg(mode)}" alt="${mode}" class="w-16 h-16 object-contain mb-1.5">
                             <span class="text-xs font-black tracking-wide">${tier}</span>
                         </div>
                     `;
@@ -1028,7 +1054,7 @@
                 row.className = "flex items-center justify-between p-2.5 bg-[#0a0a0d] border border-amber-500/20 rounded-xl";
                 row.innerHTML = `
                     <div class="w-24 text-center"><span class="px-3 py-1 rounded-lg text-xs font-black inline-block ${t1 ? 'text-amber-300 bg-[#141210] border border-amber-500/40 shadow-[0_0_10px_rgba(245,158,11,0.2)]' : 'text-zinc-600'}">${t1 || '---'}</span></div>
-                    <div class="flex items-center gap-3 text-sm text-gray-300 font-bold"><img src="${getImgPath(kit + '.png')}" alt="${kit}" class="w-8 h-8 object-contain"><span class="text-xs text-amber-200/90 font-bold">${kit}</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-300 font-bold"><img src="${getKitImg(kit)}" alt="${kit}" class="w-8 h-8 object-contain"><span class="text-xs text-amber-200/90 font-bold">${kit}</span></div>
                     <div class="w-24 text-center"><span class="px-3 py-1 rounded-lg text-xs font-black inline-block ${t2 ? 'text-amber-300 bg-[#141210] border border-amber-500/40 shadow-[0_0_10px_rgba(245,158,11,0.2)]' : 'text-zinc-600'}">${t2 || '---'}</span></div>
                 `;
                 rowsContainer.appendChild(row);
