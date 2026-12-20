@@ -168,17 +168,15 @@
             <div id="recent-tests-list" class="flex gap-3 overflow-x-auto pb-2 custom-scroll"></div>
         </div>
 
-        <nav class="flex flex-wrap items-center justify-start gap-2 mb-6 bg-[#0c0c10]/90 backdrop-blur-md p-2 rounded-xl border border-amber-500/20 shadow-[0_0_20px_rgba(0,0,0,0.8)]" id="tabs">
-            <button onclick="switchTab('Overall')" id="tab-Overall" class="px-5 py-2.5 rounded-lg font-bold transition bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.4)] flex items-center gap-2">Overall 🏆</button>
-            <button onclick="switchTab('GoldSMP')" id="tab-GoldSMP" class="px-4 py-2 rounded-lg font-bold text-gray-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-2"><img src="GoldSMP.png" class="w-12 h-12 object-contain" alt=""> GoldSMP</button>
-            <button onclick="switchTab('NetheriteSword')" id="tab-NetheriteSword" class="px-4 py-2 rounded-lg font-bold text-gray-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-2"><img src="NetheriteSword.png" class="w-12 h-12 object-contain" alt=""> NetheriteSword</button>
-            <button onclick="switchTab('IronAxe')" id="tab-IronAxe" class="px-4 py-2 rounded-lg font-bold text-gray-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-2"><img src="IronAxe.png" class="w-12 h-12 object-contain" alt=""> IronAxe</button>
-            <button onclick="switchTab('UHCMace')" id="tab-UHCMace" class="px-4 py-2 rounded-lg font-bold text-gray-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-2"><img src="UHCMace.png" class="w-12 h-12 object-contain" alt=""> UHCMace</button>
-            <button onclick="switchTab('AnchorPvP')" id="tab-AnchorPvP" class="px-4 py-2 rounded-lg font-bold text-gray-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-2"><img src="AnchorPvP.png" class="w-12 h-12 object-contain" alt=""> AnchorPvP</button>
-            <button onclick="switchTab('RandomPot')" id="tab-RandomPot" class="px-4 py-2 rounded-lg font-bold text-gray-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-2"><img src="RandomPot.png" class="w-12 h-12 object-contain" alt=""> RandomPot</button>
-            <button onclick="switchTab('ShieldlessSMP')" id="tab-ShieldlessSMP" class="px-4 py-2 rounded-lg font-bold text-gray-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-2"><img src="ShieldlessSMP.png" class="w-12 h-12 object-contain" alt=""> ShieldlessSMP</button>
-            <button onclick="switchTab('MolePvP')" id="tab-MolePvP" class="px-4 py-2 rounded-lg font-bold text-gray-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-2"><img src="MolePvP.png" class="w-12 h-12 object-contain" alt=""> MolePvP</button>
-        </nav>
+        <nav class="flex flex-wrap items-center justify-start gap-2 mb-3 bg-[#0c0c10]/90 backdrop-blur-md p-2 rounded-xl border border-amber-500/20 shadow-[0_0_20px_rgba(0,0,0,0.8)]" id="tabs"></nav>
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+            <label for="archive-select" class="text-xs font-bold uppercase tracking-wider text-amber-500/70">Zobrazení:</label>
+            <select id="archive-select" onchange="loadSelectedDataset(this.value)" class="bg-[#101014] border border-amber-500/30 rounded-lg px-3 py-2 text-sm text-amber-100">
+                <option value="current">Aktuální žebříček</option>
+                <option value="archives/players-2026-12-20.json">Archiv původního žebříčku (20. 12. 2026)</option>
+            </select>
+            <span id="dataset-status" class="text-xs text-gray-500">Aktuální data z bota</span>
+        </div>
 
         <!-- Tlačítko Zobrazit Retired -->
         <div id="retired-container" class="flex justify-center mb-8 hidden">
@@ -288,11 +286,42 @@
 
         const tierOrder = ['HT1','LT1','RHT1','RLT1','HT2','LT2','RHT2','RLT2','HT3','LT3','RHT3','RLT3','HT4','LT4','RHT4','RLT4','HT5','LT5','RHT5','RLT5'];
 
+        const GAMEMODES = ['NetheriteSword', 'Poor SpearMace', 'D-Tap PvP', 'CrossBow', 'IronUHC'];
         let playersData = [];
+        let currentDataset = 'current';
         let currentTab = 'Overall';
         let chartInstance = null;
         let activeModalPlayer = null;
         let showRetired = false;
+
+        function buildModeTabs() {
+            const tabs = document.getElementById('tabs');
+            if (!tabs) return;
+            const modes = ['Overall', ...GAMEMODES];
+            tabs.innerHTML = modes.map(mode => mode === 'Overall'
+                ? '<button onclick="switchTab(\'Overall\')" id="tab-Overall" class="px-5 py-2.5 rounded-lg font-bold transition bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.4)]">Overall 🏆</button>'
+                : '<button onclick="switchTab(' + JSON.stringify(mode) + ')" id="tab-' + mode.replace(/[^a-zA-Z0-9]/g, '-') + '" class="px-4 py-2 rounded-lg font-bold text-gray-400 hover:text-amber-300 hover:bg-amber-500/10 transition">' + mode + '</button>'
+            ).join('');
+        }
+
+        async function loadSelectedDataset(value) {
+            currentDataset = value;
+            const status = document.getElementById('dataset-status');
+            try {
+                const url = value === 'current' ? 'players.json' : value;
+                const response = await fetch(url + '?v=' + Date.now(), { cache: 'no-store' });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const data = await response.json();
+                playersData = Array.isArray(data) ? data : (Array.isArray(data.players) ? data.players : []);
+                if (status) status.textContent = value === 'current' ? 'Aktuální data z bota' : 'Archivní data – pouze pro prohlížení';
+                const countElem = document.getElementById('player-count');
+                if (countElem) countElem.innerText = playersData.length;
+                renderGlobalStats(); renderRecentTests(); render();
+            } catch (error) {
+                console.error('Nepodařilo se načíst dataset:', error);
+                if (status) status.textContent = 'Data se nepodařilo načíst';
+            }
+        }
 
         function getImgPath(filename) {
             return filename; 
@@ -351,21 +380,9 @@
         });
 
         async function loadData() {
-            try {
-                document.getElementById('logo-img').src = getImgPath('logo.png');
-
-                const response = await fetch('players.json?v=' + new Date().getTime());
-                playersData = await response.json();
-                
-                const countElem = document.getElementById('player-count');
-                if (countElem) countElem.innerText = playersData.length;
-
-                renderGlobalStats();
-                renderRecentTests();
-                render();
-            } catch (e) {
-                console.error("Chyba při načítání players.json", e);
-            }
+            document.getElementById('logo-img').src = getImgPath('logo.png');
+            buildModeTabs();
+            await loadSelectedDataset('current');
         }
 
         function renderGlobalStats() {
@@ -517,7 +534,7 @@
             document.querySelectorAll('#tabs button').forEach(btn => {
                 btn.className = "px-4 py-2 rounded-lg font-bold text-gray-400 hover:text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-2";
             });
-            const activeBtn = document.getElementById(`tab-${tabId}`);
+            const activeBtn = document.getElementById('tab-' + tabId.replace(/[^a-zA-Z0-9]/g, '-'));
             if (activeBtn) {
                 activeBtn.className = "px-5 py-2.5 rounded-lg font-bold transition bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.4)] flex items-center gap-2";
             }
@@ -972,7 +989,7 @@
             const rowsContainer = document.getElementById('vs-kits-rows');
             rowsContainer.innerHTML = '';
 
-            const allKits = ['GoldSMP', 'NetheriteSword', 'IronAxe', 'UHCMace', 'AnchorPvP', 'RandomPot', 'ShieldlessSMP', 'MolePvP'];
+            const allKits = GAMEMODES;
 
             allKits.forEach(kit => {
                 const t1 = p1.modes ? p1.modes[kit] : null;
