@@ -93,10 +93,17 @@
   {
     "username": "Gromyyx_",
     "modes": {
-      "CrossBow": "HT5"
+      "CrossBow": "HT5",
+      "IronUHC": "HT5"
     },
     "history": {
       "CrossBow": [
+        {
+          "date": "20.12.2026",
+          "tier": "HT5"
+        }
+      ],
+      "IronUHC": [
         {
           "date": "20.12.2026",
           "tier": "HT5"
