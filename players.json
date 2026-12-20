@@ -16,10 +16,17 @@
   {
     "username": "DarkHonzaCz",
     "modes": {
-      "D-Tap PvP": "LT3"
+      "D-Tap PvP": "LT3",
+      "NetheriteSword": "LT3"
     },
     "history": {
       "D-Tap PvP": [
+        {
+          "date": "20.12.2026",
+          "tier": "LT3"
+        }
+      ],
+      "NetheriteSword": [
         {
           "date": "20.12.2026",
           "tier": "LT3"
