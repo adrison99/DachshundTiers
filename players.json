@@ -61,5 +61,19 @@
         }
       ]
     }
+  },
+  {
+    "username": "SievT",
+    "modes": {
+      "NetheriteSword": "LT3"
+    },
+    "history": {
+      "NetheriteSword": [
+        {
+          "date": "20.12.2026",
+          "tier": "LT3"
+        }
+      ]
+    }
   }
 ]
