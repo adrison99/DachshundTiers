@@ -89,5 +89,19 @@
         }
       ]
     }
+  },
+  {
+    "username": "Gromyyx_",
+    "modes": {
+      "CrossBow": "HT5"
+    },
+    "history": {
+      "CrossBow": [
+        {
+          "date": "20.12.2026",
+          "tier": "HT5"
+        }
+      ]
+    }
   }
 ]
