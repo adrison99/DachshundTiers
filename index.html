@@ -176,6 +176,9 @@
                 <option value="archives/players-2026-12-20.json">Archiv původního žebříčku (20. 12. 2026)</option>
             </select>
             <span id="dataset-status" class="text-xs text-gray-500">Aktuální data z bota</span>
+            <label for="history-date" class="text-xs font-bold uppercase tracking-wider text-amber-500/70">Stav k datu:</label>
+            <input id="history-date" type="date" class="bg-[#101014] border border-amber-500/30 rounded-lg px-3 py-2 text-sm text-amber-100">
+            <button onclick="loadHistoricalSnapshot()" class="bg-amber-500 hover:bg-amber-400 text-black font-bold rounded-lg px-3 py-2 text-sm">Zobrazit historii</button>
         </div>
 
         <!-- Tlačítko Zobrazit Retired -->
@@ -288,6 +291,7 @@
 
         const GAMEMODES = ['NetheriteSword', 'Poor SpearMace', 'D-Tap PvP', 'CrossBow', 'IronUHC'];
         let playersData = [];
+        let sourcePlayersData = [];
         let currentDataset = 'current';
         let currentTab = 'Overall';
         let chartInstance = null;
@@ -313,6 +317,7 @@
                 if (!response.ok) throw new Error('HTTP ' + response.status);
                 const data = await response.json();
                 playersData = Array.isArray(data) ? data : (Array.isArray(data.players) ? data.players : []);
+                sourcePlayersData = playersData.map(p => JSON.parse(JSON.stringify(p)));
                 if (status) status.textContent = value === 'current' ? 'Aktuální data z bota' : 'Archivní data – pouze pro prohlížení';
                 const countElem = document.getElementById('player-count');
                 if (countElem) countElem.innerText = playersData.length;
@@ -321,6 +326,30 @@
                 console.error('Nepodařilo se načíst dataset:', error);
                 if (status) status.textContent = 'Data se nepodařilo načíst';
             }
+        }
+
+
+        function loadHistoricalSnapshot() {
+            const dateValue = document.getElementById('history-date').value;
+            if (!dateValue) { alert('Vyber datum.'); return; }
+            const cutoff = new Date(dateValue + 'T23:59:59').getTime();
+            playersData = sourcePlayersData.map(player => {
+                const snapshot = { ...player, modes: {} };
+                const history = player.history || {};
+                Object.entries(history).forEach(([mode, events]) => {
+                    const eligible = (Array.isArray(events) ? events : []).filter(event => {
+                        const parts = String(event.date || '').split('.');
+                        if (parts.length !== 3) return false;
+                        const stamp = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]), 23, 59, 59).getTime();
+                        return stamp <= cutoff;
+                    });
+                    if (eligible.length) snapshot.modes[mode] = eligible[eligible.length - 1].tier;
+                });
+                return snapshot;
+            }).filter(player => Object.keys(player.modes).length > 0);
+            document.getElementById('dataset-status').textContent = 'Historický stav k ' + new Date(dateValue + 'T12:00:00').toLocaleDateString('cs-CZ');
+            document.getElementById('player-count').innerText = playersData.length;
+            renderGlobalStats(); renderRecentTests(); render();
         }
 
         function getImgPath(filename) {
