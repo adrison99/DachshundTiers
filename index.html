@@ -312,11 +312,11 @@
             currentDataset = value;
             const status = document.getElementById('dataset-status');
             try {
-                const url = value === 'current' ? 'players.json' : value;
+                const url = value === 'current' ? 'https://dachshund-tiers-bot.onrender.com/api/tiers' : value;
                 const response = await fetch(url + '?v=' + Date.now(), { cache: 'no-store' });
                 if (!response.ok) throw new Error('HTTP ' + response.status);
                 const data = await response.json();
-                playersData = Array.isArray(data) ? data : (Array.isArray(data.players) ? data.players : []);
+                playersData = Array.isArray(data) ? data : (Array.isArray(data.players) ? data.players : (data.players && typeof data.players === 'object' ? Object.values(data.players).map(p => ({ ...p, username: p.username || p.name, modes: p.modes || p.tiers || {} })) : []));
                 sourcePlayersData = playersData.map(p => JSON.parse(JSON.stringify(p)));
                 if (status) status.textContent = value === 'current' ? 'Aktuální data z bota' : 'Archivní data – pouze pro prohlížení';
                 const countElem = document.getElementById('player-count');
