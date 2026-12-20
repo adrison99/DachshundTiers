@@ -3,7 +3,8 @@
     "username": "Adrison99",
     "modes": {
       "NetheriteSword": "LT3",
-      "CrossBow": "LT3"
+      "CrossBow": "LT3",
+      "IronUHC": "LT3"
     },
     "history": {
       "NetheriteSword": [
@@ -13,6 +14,12 @@
         }
       ],
       "CrossBow": [
+        {
+          "date": "20.12.2026",
+          "tier": "LT3"
+        }
+      ],
+      "IronUHC": [
         {
           "date": "20.12.2026",
           "tier": "LT3"
