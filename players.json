@@ -110,5 +110,19 @@
         }
       ]
     }
+  },
+  {
+    "username": "Frexiq",
+    "modes": {
+      "NetheriteSword": "LT3"
+    },
+    "history": {
+      "NetheriteSword": [
+        {
+          "date": "21.12.2026",
+          "tier": "LT3"
+        }
+      ]
+    }
   }
 ]
