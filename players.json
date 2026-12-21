@@ -58,12 +58,19 @@
   {
     "username": "_w4sted",
     "modes": {
-      "Poor spearmace": "LT3"
+      "Poor spearmace": "LT3",
+      "CrossBow": "LT3"
     },
     "history": {
       "Poor spearmace": [
         {
           "date": "20.12.2026",
+          "tier": "LT3"
+        }
+      ],
+      "CrossBow": [
+        {
+          "date": "21.12.2026",
           "tier": "LT3"
         }
       ]
