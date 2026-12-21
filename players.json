@@ -107,13 +107,17 @@
   {
     "username": "Sajk3000",
     "modes": {
-      "CrossBow": "LT3"
+      "CrossBow": "HT3"
     },
     "history": {
       "CrossBow": [
         {
           "date": "20.12.2026",
           "tier": "LT3"
+        },
+        {
+          "date": "21.12.2026",
+          "tier": "HT3"
         }
       ]
     }
