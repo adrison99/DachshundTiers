@@ -114,10 +114,17 @@
   {
     "username": "Frexiq",
     "modes": {
-      "NetheriteSword": "LT3"
+      "NetheriteSword": "LT3",
+      "CrossBow": "LT3"
     },
     "history": {
       "NetheriteSword": [
+        {
+          "date": "21.12.2026",
+          "tier": "LT3"
+        }
+      ],
+      "CrossBow": [
         {
           "date": "21.12.2026",
           "tier": "LT3"
