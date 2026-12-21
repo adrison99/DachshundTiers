@@ -60,7 +60,8 @@
     "modes": {
       "Poor spearmace": "LT3",
       "CrossBow": "LT3",
-      "IronUHC": "LT4"
+      "IronUHC": "LT4",
+      "NetheriteSword": "LT3"
     },
     "history": {
       "Poor spearmace": [
@@ -79,6 +80,12 @@
         {
           "date": "21.12.2026",
           "tier": "LT4"
+        }
+      ],
+      "NetheriteSword": [
+        {
+          "date": "21.12.2026",
+          "tier": "LT3"
         }
       ]
     }
