@@ -219,5 +219,19 @@
         }
       ]
     }
+  },
+  {
+    "username": "KanyeLB",
+    "modes": {
+      "IronUHC": "LT3"
+    },
+    "history": {
+      "IronUHC": [
+        {
+          "date": "30.12.2026",
+          "tier": "LT3"
+        }
+      ]
+    }
   }
 ]
