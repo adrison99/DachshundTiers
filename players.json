@@ -230,13 +230,20 @@
   {
     "username": "KanyeLB",
     "modes": {
-      "IronUHC": "LT3"
+      "IronUHC": "LT3",
+      "CrossBow": "HT5"
     },
     "history": {
       "IronUHC": [
         {
           "date": "30.12.2026",
           "tier": "LT3"
+        }
+      ],
+      "CrossBow": [
+        {
+          "date": "30.12.2026",
+          "tier": "HT5"
         }
       ]
     }
