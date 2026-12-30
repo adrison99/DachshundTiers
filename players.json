@@ -254,5 +254,19 @@
         }
       ]
     }
+  },
+  {
+    "username": "drownert",
+    "modes": {
+      "CrossBow": "LT3"
+    },
+    "history": {
+      "CrossBow": [
+        {
+          "date": "30.12.2026",
+          "tier": "LT3"
+        }
+      ]
+    }
   }
 ]
