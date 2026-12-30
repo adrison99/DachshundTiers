@@ -191,5 +191,19 @@
         }
       ]
     }
+  },
+  {
+    "username": "marekfire",
+    "modes": {
+      "NetheriteSword": "LT3"
+    },
+    "history": {
+      "NetheriteSword": [
+        {
+          "date": "30.12.2026",
+          "tier": "LT3"
+        }
+      ]
+    }
   }
 ]
