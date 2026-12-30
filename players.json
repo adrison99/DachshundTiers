@@ -107,7 +107,8 @@
   {
     "username": "Sajk3000",
     "modes": {
-      "CrossBow": "HT3"
+      "CrossBow": "HT3",
+      "IronUHC": "LT3"
     },
     "history": {
       "CrossBow": [
@@ -118,6 +119,12 @@
         {
           "date": "21.12.2026",
           "tier": "HT3"
+        }
+      ],
+      "IronUHC": [
+        {
+          "date": "30.12.2026",
+          "tier": "LT3"
         }
       ]
     }
