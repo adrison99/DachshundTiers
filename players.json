@@ -231,7 +231,8 @@
     "username": "KanyeLB",
     "modes": {
       "IronUHC": "LT3",
-      "CrossBow": "HT5"
+      "CrossBow": "HT5",
+      "NetheriteSword": "LT3"
     },
     "history": {
       "IronUHC": [
@@ -244,6 +245,12 @@
         {
           "date": "30.12.2026",
           "tier": "HT5"
+        }
+      ],
+      "NetheriteSword": [
+        {
+          "date": "30.12.2026",
+          "tier": "LT3"
         }
       ]
     }
