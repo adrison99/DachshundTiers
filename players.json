@@ -127,7 +127,8 @@
     "modes": {
       "CrossBow": "HT5",
       "IronUHC": "HT5",
-      "NetheriteSword": "HT4"
+      "NetheriteSword": "HT4",
+      "D-Tap PvP": "HT5"
     },
     "history": {
       "CrossBow": [
@@ -146,6 +147,12 @@
         {
           "date": "21.12.2026",
           "tier": "HT4"
+        }
+      ],
+      "D-Tap PvP": [
+        {
+          "date": "30.12.2026",
+          "tier": "HT5"
         }
       ]
     }
