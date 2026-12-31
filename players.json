@@ -279,5 +279,19 @@
         }
       ]
     }
+  },
+  {
+    "username": "JayKNotFound",
+    "modes": {
+      "CrossBow": "LT4"
+    },
+    "history": {
+      "CrossBow": [
+        {
+          "date": "31.12.2026",
+          "tier": "LT4"
+        }
+      ]
+    }
   }
 ]
