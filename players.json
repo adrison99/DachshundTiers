@@ -321,5 +321,19 @@
         }
       ]
     }
+  },
+  {
+    "username": "justmilky_",
+    "modes": {
+      "NetheriteSword": "LT3"
+    },
+    "history": {
+      "NetheriteSword": [
+        {
+          "date": "31.12.2026",
+          "tier": "LT3"
+        }
+      ]
+    }
   }
 ]
