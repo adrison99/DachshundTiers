@@ -216,6 +216,9 @@ footer .ghost{margin-top:14px}
 .pulse{box-shadow:inset 0 0 180px 40px #f5b52e88;animation:breathe 2.4s both}@keyframes breathe{0%,100%{opacity:0}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.nick i{animation:none!important;color:inherit;background:none}}
 </style>
+<style>
+.stage .crest{display:none}.stage .hero{text-align:center;padding-bottom:14vh}.hero p{margin-inline:auto;border:0;padding:0}
+</style>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><b></b><b></b><img src="logo.png" alt=""><i></i></div><div id="progress" aria-hidden="true"></div>
@@ -1172,7 +1175,6 @@ footer .ghost{margin-top:14px}
 
                 // Rozšířené statistiky
         const tally = list => list.reduce((o, k) => (o[k] = (o[k] || 0) + 1, o), {});
-        const top = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0] || ['—', 0];
         const testsOf = p => Object.values(p.history || {}).flat();
         const num = (v, label) => `<div><b>${v}</b><span>${label}</span></div>`;
         const bars = (title, rows) => {
