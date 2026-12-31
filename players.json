@@ -284,7 +284,8 @@
     "username": "JayKNotFound",
     "modes": {
       "CrossBow": "LT4",
-      "IronUHC": "LT3"
+      "IronUHC": "LT3",
+      "NetheriteSword": "LT3"
     },
     "history": {
       "CrossBow": [
@@ -294,6 +295,12 @@
         }
       ],
       "IronUHC": [
+        {
+          "date": "31.12.2026",
+          "tier": "LT3"
+        }
+      ],
+      "NetheriteSword": [
         {
           "date": "31.12.2026",
           "tier": "LT3"
