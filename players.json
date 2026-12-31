@@ -307,5 +307,19 @@
         }
       ]
     }
+  },
+  {
+    "username": "Qoxtt",
+    "modes": {
+      "NetheriteSword": "HT3"
+    },
+    "history": {
+      "NetheriteSword": [
+        {
+          "date": "31.12.2026",
+          "tier": "HT3"
+        }
+      ]
+    }
   }
 ]
