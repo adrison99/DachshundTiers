@@ -326,7 +326,8 @@
     "username": "justmilky_",
     "modes": {
       "NetheriteSword": "LT3",
-      "CrossBow": "HT5"
+      "CrossBow": "HT5",
+      "IronUHC": "LT4"
     },
     "history": {
       "NetheriteSword": [
@@ -339,6 +340,12 @@
         {
           "date": "31.12.2026",
           "tier": "HT5"
+        }
+      ],
+      "IronUHC": [
+        {
+          "date": "31.12.2026",
+          "tier": "LT4"
         }
       ]
     }
