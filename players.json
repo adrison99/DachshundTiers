@@ -283,13 +283,20 @@
   {
     "username": "JayKNotFound",
     "modes": {
-      "CrossBow": "LT4"
+      "CrossBow": "LT4",
+      "IronUHC": "LT3"
     },
     "history": {
       "CrossBow": [
         {
           "date": "31.12.2026",
           "tier": "LT4"
+        }
+      ],
+      "IronUHC": [
+        {
+          "date": "31.12.2026",
+          "tier": "LT3"
         }
       ]
     }
