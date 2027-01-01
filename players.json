@@ -116,7 +116,8 @@
     "modes": {
       "CrossBow": "HT3",
       "IronUHC": "LT3",
-      "NetheriteSword": "LT3"
+      "NetheriteSword": "LT3",
+      "D-Tap PvP": "LT4"
     },
     "history": {
       "CrossBow": [
@@ -139,6 +140,12 @@
         {
           "date": "01.01.2027",
           "tier": "LT3"
+        }
+      ],
+      "D-Tap PvP": [
+        {
+          "date": "01.01.2027",
+          "tier": "LT4"
         }
       ]
     }
