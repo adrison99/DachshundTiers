@@ -115,7 +115,8 @@
     "username": "Sajk3000",
     "modes": {
       "CrossBow": "HT3",
-      "IronUHC": "LT3"
+      "IronUHC": "LT3",
+      "NetheriteSword": "LT3"
     },
     "history": {
       "CrossBow": [
@@ -131,6 +132,12 @@
       "IronUHC": [
         {
           "date": "30.12.2026",
+          "tier": "LT3"
+        }
+      ],
+      "NetheriteSword": [
+        {
+          "date": "01.01.2027",
           "tier": "LT3"
         }
       ]
@@ -232,7 +239,7 @@
     "modes": {
       "IronUHC": "HT3",
       "CrossBow": "HT5",
-      "NetheriteSword": "LT3"
+      "NetheriteSword": "HT3"
     },
     "history": {
       "IronUHC": [
@@ -255,6 +262,10 @@
         {
           "date": "30.12.2026",
           "tier": "LT3"
+        },
+        {
+          "date": "01.01.2027",
+          "tier": "HT3"
         }
       ]
     }
@@ -346,6 +357,48 @@
         {
           "date": "31.12.2026",
           "tier": "LT4"
+        }
+      ]
+    }
+  },
+  {
+    "username": "4mogsu",
+    "modes": {
+      "Poor spearmace": "LT3"
+    },
+    "history": {
+      "Poor spearmace": [
+        {
+          "date": "01.01.2027",
+          "tier": "LT3"
+        }
+      ]
+    }
+  },
+  {
+    "username": "Grokey_",
+    "modes": {
+      "CrossBow": "LT5"
+    },
+    "history": {
+      "CrossBow": [
+        {
+          "date": "01.01.2027",
+          "tier": "LT5"
+        }
+      ]
+    }
+  },
+  {
+    "username": "ItzWoox_",
+    "modes": {
+      "IronUHC": "LT5"
+    },
+    "history": {
+      "IronUHC": [
+        {
+          "date": "01.01.2027",
+          "tier": "LT5"
         }
       ]
     }
