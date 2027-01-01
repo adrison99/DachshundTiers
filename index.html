@@ -239,6 +239,17 @@ footer .ghost{margin-top:14px}
 .duelist.ok{display:block}.duelist.ok~#modal-avatar,#modal-avatar:has(+.duelist.ok){display:none}
 .duelist .fighter{--u:7px;position:absolute;left:calc(50% - 56px);bottom:18px;width:112px;height:224px}
 </style>
+<style>
+.stage>.fighter,.duelist .fighter{perspective:900px}
+.fighter .model{transform-style:preserve-3d;transform:rotateY(var(--ry,28deg))}
+.fighter .part{background:none;transform-style:preserve-3d}.fighter .armB{filter:none}
+.face{position:absolute;display:block;text-decoration:none;background:var(--skin) no-repeat;background-size:calc(64*var(--u)) auto;image-rendering:pixelated;backface-visibility:hidden}
+.fighter .armA img{transform:translateZ(calc(2.5*var(--u)))}
+.duelist{cursor:grab;touch-action:none}.duelist:active{cursor:grabbing}
+.duelist .model{animation:bob 2.2s ease-in-out infinite,turn 6s ease-in-out infinite alternate}.duelist.held .model{animation:bob 2.2s ease-in-out infinite}
+@keyframes turn{from{rotate:y -45deg}to{rotate:y 25deg}}
+@media(prefers-reduced-motion:reduce){.fighter .model{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><b></b><b></b><img src="logo.png" alt=""><i></i></div><div id="progress" aria-hidden="true"></div>
@@ -1334,7 +1345,7 @@ footer .ghost{margin-top:14px}
             // kritický zásah ze skoku
             f => { move(f.querySelector('.model'), [{ translate: '0 0' }, { translate: '20px -90px' }, { translate: '45px 0' }, { translate: '0 0' }], 900); move(f.querySelector('.armA'), pose(-35, -180, -10, -35), 900); },
             // otočka
-            f => { move(f.querySelector('.model'), [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(720deg)' }], 900); move(f.querySelector('.armA'), pose(-35, -90, -90, -35), 900); }
+            f => { move(f.querySelector('.model'), [{ transform: 'rotateY(28deg)' }, { transform: 'rotateY(748deg)' }], 900); move(f.querySelector('.armA'), pose(-35, -90, -90, -35), 900); }
         ];
         let turns = 0;
         function fight() {
@@ -1342,11 +1353,11 @@ footer .ghost{margin-top:14px}
             if (!fighters[0].dataset.name || ++turns % 6 === 0) fighters.forEach(dress);
             const i = Math.round(Math.random());
             rnd(MOVES)(fighters[i]);
-            setTimeout(() => move(fighters[1 - i].querySelector('.model'), [
-                { translate: '0', filter: 'none', rotate: '0deg' },
-                { translate: '-28px -12px', filter: 'sepia(1) saturate(8) hue-rotate(-50deg)', rotate: '-10deg' },
-                { translate: '0', filter: 'none', rotate: '0deg' }
-            ], 450), 420);
+            setTimeout(() => {
+                const hit = fighters[1 - i];
+                move(hit.querySelector('.model'), [{ translate: '0' }, { translate: '-28px -12px' }, { translate: '0' }], 450);
+                move(hit, [{ filter: 'none' }, { filter: 'sepia(1) saturate(8) hue-rotate(-50deg)' }, { filter: 'none' }], 450);
+            }, 420);
         }
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(fight, 2200);
         setTimeout(() => fighters.forEach(dress), 1500);
@@ -1382,6 +1393,39 @@ footer .ghost{margin-top:14px}
             };
             skin.src = url;
         };
+
+                // 3D postava: každá část je kvádr se šesti stěnami z textury skinu
+        const BOXES = { head: [8, 8, 8, 0, 0], torso: [8, 12, 4, 16, 16], armA: [4, 12, 4, 40, 16], armB: [4, 12, 4, 40, 16], legA: [4, 12, 4, 0, 16], legB: [4, 12, 4, 0, 16] };
+        const cube = (host, [w, h, d, u, v], cls = '') => {
+            [[u + d, v + d, w, h, '', d], [u + 2 * d + w, v + d, w, h, 'rotateY(180deg)', d],
+             [u, v + d, d, h, 'rotateY(-90deg)', w], [u + d + w, v + d, d, h, 'rotateY(90deg)', w],
+             [u + d, v, w, d, 'rotateX(90deg)', h], [u + d + w, v, w, d, 'rotateX(-90deg)', h]
+            ].forEach(([x, y, fw, fh, turn, depth], i) => {
+                const face = document.createElement('s');
+                face.className = 'face ' + cls;
+                const px = n => `calc(${n} * var(--u))`;
+                face.style.cssText = `left:${px((w - fw) / 2)};top:${px((h - fh) / 2)};width:${px(fw)};height:${px(fh)};background-position:${px(-x)} ${px(-y)};transform:${turn} translateZ(${px(depth / 2)});filter:brightness(${[1, .7, .75, .85, 1.1, .6][i]})`;
+                if (cls) face.style.transform += ' scale(1.12)';
+                host.prepend(face);
+            });
+        };
+        const build3d = fighter => Object.entries(BOXES).forEach(([name, box]) => {
+            const host = fighter.querySelector('.' + name);
+            cube(host, box);
+            if (name === 'head') cube(host, [8, 8, 8, 32, 0], 'hat');
+        });
+        document.querySelectorAll('.fighter').forEach(build3d);
+
+        // Otáčení postavy v profilu tažením
+        let dragX = null, angle = 28;
+        hero.addEventListener('pointerdown', e => { dragX = e.clientX; hero.setPointerCapture(e.pointerId); hero.classList.add('held'); });
+        hero.addEventListener('pointermove', e => {
+            if (dragX === null) return;
+            angle += (e.clientX - dragX) * .8;
+            dragX = e.clientX;
+            hero.style.setProperty('--ry', angle + 'deg');
+        });
+        ['pointerup', 'pointercancel'].forEach(t => hero.addEventListener(t, () => dragX = null));
 
         window.onload = loadData;
     </script>
