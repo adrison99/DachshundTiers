@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="cs" class="dark">
 <head>
@@ -219,6 +220,20 @@ footer .ghost{margin-top:14px}
 <style>
 .stage .crest{display:none}.stage .hero{text-align:center;padding-bottom:14vh}.hero p{margin-inline:auto;border:0;padding:0}
 </style>
+<style>
+.stage>.fighter{--u:7px;bottom:9%;width:calc(16*var(--u));height:calc(32*var(--u));pointer-events:none}
+.fighter.left{left:6%}.fighter.right{right:6%;scale:-1 1}
+.fighter b{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50% 0;padding:2px 10px;background:#000b;color:#ffe09a;font:600 16px var(--disp);white-space:nowrap}.fighter.right b{scale:-1 1}.fighter b:empty{display:none}
+.model{position:absolute;inset:0;animation:bob 2.2s ease-in-out infinite}
+.part{position:absolute;width:calc(4*var(--u));height:calc(12*var(--u));background:var(--skin) no-repeat;background-size:calc(64*var(--u)) auto;image-rendering:pixelated;--x:44;--y:20;background-position:calc(var(--x)*var(--u)*-1) calc(var(--y)*var(--u)*-1)}
+.head{left:calc(4*var(--u));top:0;width:calc(8*var(--u));height:calc(8*var(--u));--x:8;--y:8}
+.torso{left:calc(4*var(--u));top:calc(8*var(--u));width:calc(8*var(--u));--x:20}
+.legA,.legB{top:calc(20*var(--u));--x:4}.legA{left:calc(8*var(--u));rotate:-8deg;transform-origin:top}.legB{left:calc(4*var(--u));rotate:8deg;transform-origin:top}
+.armA,.armB{top:calc(8*var(--u));transform-origin:50% 12%}.armB{left:0;rotate:12deg;filter:brightness(.7)}.armA{left:calc(12*var(--u));rotate:-35deg}
+.armA img{position:absolute;width:calc(24*var(--u));max-width:none;left:calc(var(--u)*-4.5);top:calc(var(--u)*-.6);image-rendering:pixelated;filter:drop-shadow(0 0 12px #f5b52e88)}
+@media(max-width:1200px){.stage>.fighter{--u:4.5px;left:3%}.stage>.fighter.right{left:auto;right:3%}}
+@media(max-width:700px){.stage>.fighter{--u:3px;bottom:2%;left:10%}.stage>.fighter.right{left:auto;right:10%}.fighter b{font-size:12px}}
+</style>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><b></b><b></b><img src="logo.png" alt=""><i></i></div><div id="progress" aria-hidden="true"></div>
@@ -247,9 +262,9 @@ footer .ghost{margin-top:14px}
 <main id="leaderboard-container"></main></div></div>
 <footer>Vytvořeno 2026 — DachshundTiers ⚡ Všechna práva vyhrazena.</footer>
 </div>
-<div id="modal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Profil hráče" onclick="closeModalOnBackdrop(event, 'modal')"><div class="sheet"><button class="x" aria-label="Zavřít" onclick="closeModal('modal')">&times;</button><div style="text-align:center"><div class="skin"><img id="modal-body" alt="" onload="this.parentElement.classList.add('ok')"></div><img id="modal-avatar" class="player-head-120" style="margin:auto" src="" alt="" onerror="handleImageError(this)"><h3 id="modal-username">---</h3><div class="info" style="justify-content:center"><span id="modal-rank-badge">---</span><span><span id="modal-points">0</span> bodů</span><span id="modal-title-label">---</span></div><p>Nejlepší kit: <b id="modal-favorite-kit">---</b></p><div class="kits" id="modal-kits-container"></div></div><div id="modal-stats" class="nums"></div><h2 style="margin-top:22px">Vývoj tieru</h2><div style="height:180px"><canvas id="historyChart"></canvas></div><div style="text-align:center;margin-top:18px"><button class="btn" onclick="openCompareSelection()">Porovnat</button></div></div></div>
+<div id="modal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Profil hráče" onclick="closeModalOnBackdrop(event, 'modal')"><div class="sheet"><button class="x" aria-label="Zavřít" onclick="closeModal('modal')">&times;</button><div style="text-align:center"><div class="skin"><img id="modal-body" alt="" onload="this.parentElement.classList.add('ok')"></div><img id="modal-avatar" class="player-head-120" style="margin:auto" alt="" onerror="handleImageError(this)"><h3 id="modal-username">---</h3><div class="info" style="justify-content:center"><span id="modal-rank-badge">---</span><span><span id="modal-points">0</span> bodů</span><span id="modal-title-label">---</span></div><p>Nejlepší kit: <b id="modal-favorite-kit">---</b></p><div class="kits" id="modal-kits-container"></div></div><div id="modal-stats" class="nums"></div><h2 style="margin-top:22px">Vývoj tieru</h2><div style="height:180px"><canvas id="historyChart"></canvas></div><div style="text-align:center;margin-top:18px"><button class="btn" onclick="openCompareSelection()">Porovnat</button></div></div></div>
 <div id="compare-select-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Výběr hráče" onclick="closeModalOnBackdrop(event, 'compare-select-modal')"><div class="sheet"><button class="x" aria-label="Zavřít" onclick="closeModal('compare-select-modal')">&times;</button><h3>Vyber soupeře</h3><p>Porovnání s <b id="compare-with-name">---</b></p><input type="text" id="compare-search-input" placeholder="Jméno hráče…" aria-label="Jméno hráče" autocomplete="off"><div id="compare-players-list" style="margin-top:12px"></div></div></div>
-<div id="vs-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Porovnání hráčů" onclick="closeModalOnBackdrop(event, 'vs-modal')"><div class="sheet"><button class="x" aria-label="Zavřít" onclick="closeModal('vs-modal')">&times;</button><h3>Porovnání hráčů</h3><div class="vs"><div><img id="vs-p1-avatar" src="" alt="" onerror="handleImageError(this)"><b id="vs-p1-name">---</b><small id="vs-p1-score">#0</small><span class="info" id="vs-p1-rank">---</span></div><h3>VS</h3><div><img id="vs-p2-avatar" src="" alt="" onerror="handleImageError(this)"><b id="vs-p2-name">---</b><small id="vs-p2-score">#0</small><span class="info" id="vs-p2-rank">---</span></div></div><div id="vs-kits-rows"></div></div></div>
+<div id="vs-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Porovnání hráčů" onclick="closeModalOnBackdrop(event, 'vs-modal')"><div class="sheet"><button class="x" aria-label="Zavřít" onclick="closeModal('vs-modal')">&times;</button><h3>Porovnání hráčů</h3><div class="vs"><div><img id="vs-p1-avatar" alt="" onerror="handleImageError(this)"><b id="vs-p1-name">---</b><small id="vs-p1-score">#0</small><span class="info" id="vs-p1-rank">---</span></div><h3>VS</h3><div><img id="vs-p2-avatar" alt="" onerror="handleImageError(this)"><b id="vs-p2-name">---</b><small id="vs-p2-score">#0</small><span class="info" id="vs-p2-rank">---</span></div></div><div id="vs-kits-rows"></div></div></div>
     <script>
         const tierConfig = {
             'HT1': { points: 60, label: 'HT1' },
@@ -1279,6 +1294,57 @@ footer .ghost{margin-top:14px}
         fxButton.onclick = () => { effects = !effects; label(); };
         label();
         document.querySelector('footer').append(document.createElement('br'), fxButton);
+
+                // Souboj dvou postav se skiny náhodných hráčů
+        const WEAPONS = ['NetheriteSword.png', 'NetheriteSword.png', 'kit-poorspearmace.png', 'kit-crossbow.png'];
+        const rnd = list => list[Math.floor(Math.random() * list.length)];
+        const part = name => `<div class="part ${name}"></div>`;
+        const fighters = ['left', 'right'].map(side => {
+            const el = document.createElement('div');
+            el.className = 'fighter ' + side;
+            el.setAttribute('aria-hidden', 'true');
+            el.innerHTML = `<b></b><div class="model">${part('legA')}${part('legB')}${part('armB')}${part('torso')}${part('head')}<div class="part armA"><img alt=""></div></div>`;
+            document.querySelector('.stage').appendChild(el);
+            return el;
+        });
+        function dress(el) {
+            if (!playersData.length) return;
+            const other = fighters.find(f => f !== el).dataset.name;
+            const pool = playersData.filter(p => p.username !== other);
+            const name = rnd(pool.length ? pool : playersData).username;
+            el.dataset.name = name;
+            el.querySelector('b').textContent = name;
+            el.style.setProperty('--skin', `url("https://minotar.net/skin/${encodeURIComponent(name)}")`);
+            el.querySelector('img').src = rnd(WEAPONS);
+        }
+        const move = (el, frames, ms) => el.animate(frames, { duration: ms, easing: 'ease-in-out' });
+        const pose = (...angles) => angles.map(a => ({ rotate: a + 'deg' }));
+        const MOVES = [
+            // sek shora
+            f => move(f.querySelector('.armA'), pose(-35, -175, -20, -35), 700),
+            // trojité kombo
+            f => move(f.querySelector('.armA'), pose(-35, -140, -30, -140, -30, -160, -10, -35), 1200),
+            // bodnutí s výpadem
+            f => { move(f.querySelector('.armA'), pose(-35, 20, -95, -95, -35), 800); move(f.querySelector('.model'), [{ translate: '0' }, { translate: '-14px' }, { translate: '60px' }, { translate: '0' }], 800); },
+            // kritický zásah ze skoku
+            f => { move(f.querySelector('.model'), [{ translate: '0 0' }, { translate: '20px -90px' }, { translate: '45px 0' }, { translate: '0 0' }], 900); move(f.querySelector('.armA'), pose(-35, -180, -10, -35), 900); },
+            // otočka
+            f => { move(f.querySelector('.model'), [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(720deg)' }], 900); move(f.querySelector('.armA'), pose(-35, -90, -90, -35), 900); }
+        ];
+        let turns = 0;
+        function fight() {
+            if (document.hidden || scrollY > innerHeight || !playersData.length) return;
+            if (!fighters[0].dataset.name || ++turns % 6 === 0) fighters.forEach(dress);
+            const i = Math.round(Math.random());
+            rnd(MOVES)(fighters[i]);
+            setTimeout(() => move(fighters[1 - i].querySelector('.model'), [
+                { translate: '0', filter: 'none', rotate: '0deg' },
+                { translate: '-28px -12px', filter: 'sepia(1) saturate(8) hue-rotate(-50deg)', rotate: '-10deg' },
+                { translate: '0', filter: 'none', rotate: '0deg' }
+            ], 450), 420);
+        }
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(fight, 2200);
+        setTimeout(() => fighters.forEach(dress), 1500);
 
         window.onload = loadData;
     </script>
