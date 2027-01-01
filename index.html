@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="cs" class="dark">
 <head>
@@ -233,6 +232,12 @@ footer .ghost{margin-top:14px}
 .armA img{position:absolute;width:calc(24*var(--u));max-width:none;left:calc(var(--u)*-4.5);top:calc(var(--u)*-.6);image-rendering:pixelated;filter:drop-shadow(0 0 12px #f5b52e88)}
 @media(max-width:1200px){.stage>.fighter{--u:4.5px;left:3%}.stage>.fighter.right{left:auto;right:3%}}
 @media(max-width:700px){.stage>.fighter{--u:3px;bottom:2%;left:10%}.stage>.fighter.right{left:auto;right:10%}.fighter b{font-size:12px}}
+</style>
+<style>
+.skin{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.duelist{display:none;height:260px;position:relative;margin-bottom:10px;background:radial-gradient(ellipse 130px 22px at 50% 94%,#f5b52e88,transparent)}
+.duelist.ok{display:block}.duelist.ok~#modal-avatar,#modal-avatar:has(+.duelist.ok){display:none}
+.duelist .fighter{--u:7px;position:absolute;left:calc(50% - 56px);bottom:18px;width:112px;height:224px}
 </style>
 </head>
 <body>
@@ -1222,7 +1227,7 @@ footer .ghost{margin-top:14px}
             body.removeAttribute('src');
             baseModal(player);
             void box.offsetWidth;
-            body.src = `https://visage.surgeplay.com/full/384/${player.username}`;
+            
             const scores = playersData.map(p => calculateOverallPoints(p).total);
             const mine = calculateOverallPoints(player).total;
             const rank = scores.filter(x => x > mine).length + 1;
@@ -1345,6 +1350,38 @@ footer .ghost{margin-top:14px}
         }
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(fight, 2200);
         setTimeout(() => fighters.forEach(dress), 1500);
+
+                // Bojovník se zbraní v profilu hráče
+        const hero = document.createElement('div');
+        hero.className = 'duelist';
+        hero.setAttribute('aria-hidden', 'true');
+        hero.innerHTML = `<div class="fighter"><div class="model">${part('legA')}${part('legB')}${part('armB')}${part('torso')}${part('head')}<div class="part armA"><img alt=""></div></div></div>`;
+        document.getElementById('modal-avatar').after(hero);
+        let swing, previous = -1;
+        const attack = () => {
+            if (document.getElementById('modal').classList.contains('hidden')) return clearInterval(swing);
+            previous = (previous + 1 + Math.floor(Math.random() * (MOVES.length - 1))) % MOVES.length;
+            MOVES[previous](hero.firstChild);
+        };
+        const showProfile = openPlayerModal;
+        openPlayerModal = player => {
+            showProfile(player);
+            clearInterval(swing);
+            hero.classList.remove('ok');
+            const url = `https://minotar.net/skin/${encodeURIComponent(player.username)}`;
+            const skin = new Image();
+            skin.onload = () => {
+                if (activeModalPlayer.username !== player.username) return;
+                hero.style.setProperty('--skin', `url("${url}")`);
+                hero.querySelector('img').src = 'NetheriteSword.png';
+                hero.classList.add('ok');
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                clearInterval(swing);
+                setTimeout(attack, 500);
+                swing = setInterval(attack, 1800);
+            };
+            skin.src = url;
+        };
 
         window.onload = loadData;
     </script>
