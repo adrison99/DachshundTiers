@@ -281,7 +281,8 @@
     "username": "drownert",
     "modes": {
       "CrossBow": "LT3",
-      "NetheriteSword": "LT3"
+      "NetheriteSword": "LT3",
+      "IronUHC": "LT3"
     },
     "history": {
       "CrossBow": [
@@ -293,6 +294,12 @@
       "NetheriteSword": [
         {
           "date": "30.12.2026",
+          "tier": "LT3"
+        }
+      ],
+      "IronUHC": [
+        {
+          "date": "02.01.2027",
           "tier": "LT3"
         }
       ]
