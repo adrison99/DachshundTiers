@@ -434,13 +434,20 @@
   {
     "username": "ruzovypasik",
     "modes": {
-      "IronUHC": "LT3"
+      "IronUHC": "LT3",
+      "CrossBow": "LT4"
     },
     "history": {
       "IronUHC": [
         {
           "date": "02.01.2027",
           "tier": "LT3"
+        }
+      ],
+      "CrossBow": [
+        {
+          "date": "02.01.2027",
+          "tier": "LT4"
         }
       ]
     }
