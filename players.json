@@ -455,5 +455,19 @@
         }
       ]
     }
+  },
+  {
+    "username": "_Ondys",
+    "modes": {
+      "CrossBow": "HT5"
+    },
+    "history": {
+      "CrossBow": [
+        {
+          "date": "02.01.2027",
+          "tier": "HT5"
+        }
+      ]
+    }
   }
 ]
