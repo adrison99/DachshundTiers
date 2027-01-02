@@ -413,10 +413,17 @@
   {
     "username": "StaryKocur_",
     "modes": {
-      "CrossBow": "LT3"
+      "CrossBow": "LT3",
+      "IronUHC": "LT3"
     },
     "history": {
       "CrossBow": [
+        {
+          "date": "02.01.2027",
+          "tier": "LT3"
+        }
+      ],
+      "IronUHC": [
         {
           "date": "02.01.2027",
           "tier": "LT3"
