@@ -345,7 +345,7 @@
     "modes": {
       "NetheriteSword": "LT3",
       "CrossBow": "HT5",
-      "IronUHC": "LT4"
+      "IronUHC": "HT5"
     },
     "history": {
       "NetheriteSword": [
@@ -364,6 +364,10 @@
         {
           "date": "31.12.2026",
           "tier": "LT4"
+        },
+        {
+          "date": "02.01.2027",
+          "tier": "HT5"
         }
       ]
     }
