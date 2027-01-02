@@ -409,5 +409,19 @@
         }
       ]
     }
+  },
+  {
+    "username": "StaryKocur_",
+    "modes": {
+      "CrossBow": "LT3"
+    },
+    "history": {
+      "CrossBow": [
+        {
+          "date": "02.01.2027",
+          "tier": "LT3"
+        }
+      ]
+    }
   }
 ]
