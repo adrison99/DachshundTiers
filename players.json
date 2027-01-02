@@ -430,5 +430,19 @@
         }
       ]
     }
+  },
+  {
+    "username": "ruzovypasik",
+    "modes": {
+      "IronUHC": "LT3"
+    },
+    "history": {
+      "IronUHC": [
+        {
+          "date": "02.01.2027",
+          "tier": "LT3"
+        }
+      ]
+    }
   }
 ]
